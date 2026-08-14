@@ -1,0 +1,18 @@
+# Apache Configuration for BuildMaster ERP in XAMPP
+# Reverse Proxy to Node.js App on port 3000
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # If request is not a real file or directory, proxy to Node.js server
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ http://localhost:3000/$1 [P,L]
+</IfModule>
+
+# Enable CORS for local cross-origin requests
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
